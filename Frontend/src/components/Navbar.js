@@ -1,4 +1,5 @@
-import React from "react";
+import lightlogo from "../assets/lightlogo.png";
+import darklogo from "../assets/darklogo.png";
 import { Link } from "react-router-dom";
 // import PropTypes from 'prop-types'
   
@@ -14,7 +15,7 @@ export default function Navbar(props) {
           style={{fontFamily:"cal sans"}}>
             {props.title}
           </a>
-          <ul style={{fontFamily:'urbanist'}} className="navbar-nav me-auto mb-2 mb-lg-0">
+          <ul className="navbar-nav me-auto mb-2 mb-lg-0">
 
             <li className="nav-item">
               <Link className="nav-link" to="/">
@@ -36,16 +37,19 @@ export default function Navbar(props) {
      
 
           <div className={`form-check form-switch text-${props.mode === 'light' ? 'dark' : 'light'}`}>
-            <input
-              onClick={()=>{props.toggleMode('null')}}
-              className="form-check-input"
-              type="checkbox"
-              role="switch"
-              id="switchCheckDefault"
-            />
-            <label style={{fontFamily:'urbanist'}} className="form-check-label" htmlFor="switchCheckDefault">
-              Dark mode
-            </label>
+            <img
+                onClick={props.toggleMode}
+                src={props.mode === "dark" ? lightlogo : darklogo}      // icons
+                alt="Toggle dark mode"
+                width="20"
+                height="20"
+                style={{
+                  cursor: "pointer",
+                  filter: props.mode === "dark" ? "invert(1)" : "none",
+                  marginRight: "20px"
+                }}
+              />
+        
           </div>
         </div>
       </div>

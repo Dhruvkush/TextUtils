@@ -3,13 +3,22 @@ import "./App.css";
 import Navbar from "./components/Navbar";
 import Textform from "./components/Textform";
 import About from "./components/About";
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import Alert from "./components/Alert";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 function App() {
   // it is called root component because it renders all child compo.. adn it is top level
-  const [mode, setMode] = useState("light");
+ 
+  const [mode, setMode] = useState(() => {
+  return localStorage.getItem("mode") || "light"; 
+});
+
+useEffect(() => {
+  document.body.style.backgroundColor =
+    mode === "dark" ? "#06191e" : "white";
+}, [mode]);
+
   const [alert, setAlert] = useState(null);
 
   const showAlert = (message, type) => {
@@ -30,23 +39,26 @@ function App() {
     document.body.classList.remove('bg-success')
   }
 
-  const toggleMode = (cls) => {
-    removeBodyClasses();
-    console.log(cls)
-    document.body.classList.add('bg-'+cls)
-    if (mode === "light") {
-      setMode("dark");
-      document.body.style.backgroundColor = "#06191e";
-      showAlert("Dark mode has been enabled", "success");
-      // setInterval(() => {
-      //   document.title = 'install TextUtils now'
-      // }, 2000);
-    } else {
-      setMode("light");
-      document.body.style.backgroundColor = "white";
-      showAlert("light mode has been enabled", "success");
-    }
-  };
+ 
+const toggleMode = () => {
+  removeBodyClasses();
+
+  if (mode === "light") {
+    setMode("dark");
+    localStorage.setItem("mode", "dark");
+
+    document.body.style.backgroundColor = "#06191e";
+    showAlert("Dark mode has been enabled", "success");
+  
+  } else {
+    setMode("light");
+    localStorage.setItem("mode", "light");
+
+    document.body.style.backgroundColor = "white";
+    showAlert("Light mode has been enabled", "success");
+  }
+};
+
 
   return (
     <>

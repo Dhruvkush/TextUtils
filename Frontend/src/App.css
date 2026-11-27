@@ -38,19 +38,23 @@
 }
 
 .text-btn { 
-font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
-background-color: rgba(1, 103, 244, 0.737)!important;
+font-family: 'urbanist','Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+font-weight: 500;
+background-color: rgb(34, 146, 238)!important;
 color: white !important;
+border: none !important;      /* When the button is disabled */
+}
+
+.text-btn:active {
+  background-color: rgb(7, 122, 222) !important; /* Changes to green instantly on click */
+  color: white !important;
+  transition: background-color 0s; /* Keeps the color change instant */
 }
 
 .navbar{
   border-bottom: 1px solid black;
 }
 
-/* When the button is disabled */
-.text-btn {
-border: none !important;
-}
 
 /* Navigation spacing between 577px and 991px */
 @media (min-width: 577px) and (max-width: 991px) {
@@ -61,4 +65,183 @@ border: none !important;
   .navbar .navbar-nav .nav-item {
     margin-right: 0 !important;
   }
+}
+
+
+
+.text-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: fit-content;
+  max-width: 100%;
+  margin: 20px 0;
+  gap: 12px;
+}
+
+.text-stat {
+  min-width: 150px;
+  padding: 0 12px;
+}
+
+.text-stat + .text-stat {
+  border-left: 1px solid #e0e4e9;
+}
+
+.text-stat-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.stat-number {
+  font-size: 16px;
+  font-weight: 700;
+  color: #172033;
+}
+
+.text-stats.stats-dark .stat-number {
+  color: #fff;
+}
+
+.stat-label {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #657084;
+}
+
+.stat-underline {
+  height: 2px;
+  margin-top: 9px;
+  width: 100%;
+}
+
+.stat-blue {
+  background: #4385ff;
+}
+
+.stat-green {
+  background: #6bc99a;
+}
+
+.stat-orange {
+  background: #ffad66;
+}
+
+@media (max-width: 600px) {
+  .text-stats {
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .text-stat {
+    min-width: 0;
+    padding: 0 4px;
+  }
+
+  .text-stat-content {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .stat-number {
+    font-size: 14px;
+  }
+
+  .stat-label {
+    font-size: 7px;
+    letter-spacing: 0.3px; 
+  }
+}
+
+
+.ai-result {
+  padding: 18px;
+  line-height: 1.5;
+  font-size: 15px;
+}
+
+.ai-result h1,
+.ai-result h2,
+.ai-result h3,
+.ai-result h4 {
+  margin-top: 14px;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.ai-result p {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.ai-result ul,
+.ai-result ol {
+  margin-top: 4px;
+  margin-bottom: 10px;
+  padding-left: 24px;
+}
+
+.ai-result li {
+  margin-bottom: 4px;
+}
+
+.ai-result h1 + p,
+.ai-result h2 + p,
+.ai-result h3 + p,
+.ai-result h4 + p {
+  margin-top: 0;
+}
+
+.text-preview {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  line-height: 1.7;
+  padding: 15px;
+  border: 1px solid#6c6c6c;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.preview-dark {
+  background-color: #11111131;
+  color: #e5f3f3;
+}
+
+.preview-light {
+  background-color: #f5f4f049;
+  color: #080808;
+}
+
+.gemini-logo {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+}
+.download-logo {
+  width: 15px;
+  height: 15px;
+  margin-right: 6px;
+  filter: invert(1);
+  object-fit: contain;
+  vertical-align: -2px;
+}
+
+/* Find and Replace */
+.find-replace-box {
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #bfc2c3;
+  background-color: #fefefe;
+  color: rgb(91, 90, 90);
+}
+
+.find-input {
+  flex: 1;
+  min-width: 180px;
+  max-width: 300px;
 }
