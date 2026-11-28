@@ -1,0 +1,24 @@
+{
+  "files": {
+    "main.css": "/TextUtils/static/css/main.0d55fb41.css",
+    "main.js": "/TextUtils/static/js/main.3835ca84.js",
+    "static/js/781.1da9fb1b.chunk.js": "/TextUtils/static/js/781.1da9fb1b.chunk.js",
+    "static/js/549.8ae6a9da.chunk.js": "/TextUtils/static/js/549.8ae6a9da.chunk.js",
+    "static/js/409.e795869f.chunk.js": "/TextUtils/static/js/409.e795869f.chunk.js",
+    "static/js/453.fc154dfa.chunk.js": "/TextUtils/static/js/453.fc154dfa.chunk.js",
+    "static/media/ailogo.png": "/TextUtils/static/media/ailogo.c3eced15355f874826ed.png",
+    "static/media/darklogo.png": "/TextUtils/static/media/darklogo.3cbd23c62f005319821f.png",
+    "static/media/lightlogo.png": "/TextUtils/static/media/lightlogo.f38abd4b4bcc934ca10a.png",
+    "index.html": "/TextUtils/index.html",
+    "main.0d55fb41.css.map": "/TextUtils/static/css/main.0d55fb41.css.map",
+    "main.3835ca84.js.map": "/TextUtils/static/js/main.3835ca84.js.map",
+    "781.1da9fb1b.chunk.js.map": "/TextUtils/static/js/781.1da9fb1b.chunk.js.map",
+    "549.8ae6a9da.chunk.js.map": "/TextUtils/static/js/549.8ae6a9da.chunk.js.map",
+    "409.e795869f.chunk.js.map": "/TextUtils/static/js/409.e795869f.chunk.js.map",
+    "453.fc154dfa.chunk.js.map": "/TextUtils/static/js/453.fc154dfa.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.0d55fb41.css",
+    "static/js/main.3835ca84.js"
+  ]
+}
