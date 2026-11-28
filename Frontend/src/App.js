@@ -5,7 +5,7 @@ import Textform from "./components/Textform";
 import About from "./components/About";
 import { useState,useEffect } from "react";
 import Alert from "./components/Alert";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { HashRouter, Routes, Route } from "react-router-dom";
 
 function App() {
   // it is called root component because it renders all child compo.. adn it is top level
@@ -62,7 +62,7 @@ const toggleMode = () => {
 
   return (
     <>
-      <Router>
+      <HashRouter>
         <Navbar title="TextUtils" mode={mode} toggleMode={toggleMode} />
         <Alert alert={alert} />
 
@@ -80,7 +80,7 @@ const toggleMode = () => {
           </Routes>
         </div>
 
-      </Router>
+      </HashRouter>
     </>
   );
 }

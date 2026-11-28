@@ -126,6 +126,6 @@ app.post("/api/ai", async (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT,"0.0.0.0", () => {
-  console.log(`TextUtils Gemini backend running on port ${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`TextUtils backend running on port ${PORT}`);
 });

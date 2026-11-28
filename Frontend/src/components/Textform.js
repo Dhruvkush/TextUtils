@@ -5,6 +5,8 @@ import ailogo from "../assets/ailogo.png";
 import downloadlogo from "../assets/downloadlogo.png";
 import { jsPDF } from "jspdf";
 
+const API_URL = process.env.REACT_APP_API_URL;
+
 export default function Textform(props) {
   const [text, setText] = useState("");
   const [showFindReplace, setShowFindReplace] = useState(false);
@@ -13,6 +15,7 @@ export default function Textform(props) {
 
   const [aiResult, setAiResult] = useState("");
   const [loading, setLoading] = useState(false);
+
 
   const handleUpClick = () => {
     // setText("you clicked on handleupclick");                                 // console.log('Uppercase was clicked');
@@ -72,7 +75,7 @@ export default function Textform(props) {
     setAiResult("");
 
     try {
-      const response = await fetch("http://localhost:5000/api/ai", {
+      const response = await fetch(`${API_URL}/api/ai`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text, action }),
